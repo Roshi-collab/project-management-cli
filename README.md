@@ -33,7 +33,7 @@ The following example starts with a fresh tracker. A user owns projects, and eac
 
 ```bash
 pipenv run python main.py add-user --name "Alex" --email "alex@example.com"
-pipenv run python main.py add-user --name "Sam"
+pipenv run python main.py add-user --name "Roshi"
 pipenv run python main.py add-project --user "Alex" --title "CLI Tool" --description "Build the team tracker" --due-date "2027-03-15"
 pipenv run python main.py add-task --user "Alex" --project "CLI Tool" --title "Write help text" --assigned-to "Alex"
 ```
@@ -55,7 +55,7 @@ Use the IDs shown by the list commands. On a fresh tracker, Alex, the first proj
 pipenv run python main.py update-user --id 1 --email "alex.team@example.com"
 pipenv run python main.py update-project --id 1 --due-date "2027-03-20"
 pipenv run python main.py update-task --id 1 --title "Write command examples"
-pipenv run python main.py add-contributor --task-id 1 --user "Sam"
+pipenv run python main.py add-contributor --task-id 1 --user "Roshi"
 pipenv run python main.py complete-task --id 1
 pipenv run python main.py list-projects --user "Alex"
 ```
@@ -92,4 +92,4 @@ project called Mobile and the task ID is 1, run:
 
     pipenv run python main.py link-task --task-id 1 --project "Mobile" --user "Alex"
 
-Both projects reference the same task. Completing it updates progress in both.
+Alex’s CLI Tool and Mobile projects share the same task. When that task is marked complete, both projects count it as finished.
